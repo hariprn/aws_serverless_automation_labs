@@ -1,0 +1,150 @@
+# AWS Serverless Automation Assignments (Lambda + Boto3)
+
+## Overview
+
+This repository contains selected AWS automation assignments implemented using AWS Lambda and Boto3 (Python SDK). These assignments demonstrate how to automate infrastructure management tasks, including compute operations, storage cleanup, backup automation, and resource tagging.
+
+The implementation follows best practices such as avoiding hardcoded values, using dynamic configuration, and validating outputs through logs and AWS console.
+
+---
+
+## Assignments Implemented
+
+### Assignment 1: EC2 Auto Start/Stop
+
+Automates starting and stopping of EC2 instances based on tags.
+
+* Instances are tagged with:
+
+  * Action = Auto-Stop
+  * Action = Auto-Start
+* Lambda identifies instances based on tags
+* Stops instances tagged Auto-Stop
+* Starts instances tagged Auto-Start
+
+---
+
+### Assignment 2: S3 Bucket Cleanup
+
+Deletes files older than a defined retention period.
+
+* Lists objects in the S3 bucket
+* Calculates object age using LastModified
+* Deletes objects older than retention threshold
+* Retention period is configurable (tested using minutes instead of days)
+
+---
+
+### Assignment 4: EBS Snapshot Automation and Cleanup
+
+Automates backup and cleanup of EBS snapshots.
+
+* Dynamically identifies volumes using tags (Backup = True)
+* Creates snapshots for tagged volumes
+* Deletes snapshots older than retention threshold
+* Retention logic tested using shorter durations for validation
+
+---
+
+### Assignment 17: Restore EC2 instance from EBS snapshot 
+
+The solution dynamically identifies the most recent EBS snapshot 
+and uses it to create a new volume and launch a new EC2 instance.
+
+* Identify the latest EBS snapshot dynamically
+* Identify the latest EBS snapshot dynamically 
+* Launch a new EC2 instance
+
+
+---
+
+## Technologies Used
+
+* Python (Boto3)
+* AWS Lambda
+* Amazon EC2
+* Amazon S3
+* Amazon CloudWatch
+
+---
+
+## Repository Structure
+
+```text
+aws-serverless-automation-platform
+│
+├── assignment01-ec2-auto-start-stop
+├── assignment02-s3-cleanup
+├── assignment04-ebs-snapshot-cleanup
+├── assignment17-ec2-restore
+│
+└── screenshots
+```
+
+Each assignment folder contains:
+
+* Lambda function code
+* Implementation steps
+* Screenshots for verification
+
+---
+
+## Setup Instructions
+
+1. Log in to AWS Management Console
+2. Create required resources (EC2 instances, S3 bucket, EBS volume)
+3. Create IAM roles with appropriate permissions
+4. Create Lambda functions using Python runtime
+5. Deploy the provided Boto3 scripts
+6. Configure triggers where required (EventBridge for Assignment 5)
+7. Test each function manually
+
+---
+
+## Testing Approach
+
+* Time-based conditions (such as 30 days) were tested using shorter durations (minutes)
+* Lambda functions were manually invoked for validation
+* Outputs were verified through:
+
+  * AWS Console
+  * CloudWatch logs
+  * Resource state changes
+
+---
+
+## Screenshots
+
+Each assignment includes screenshots of:
+
+* Resource creation
+* IAM role configuration
+* Lambda function setup
+* Lambda execution
+* CloudWatch logs
+* Final result
+
+Stored under:
+
+```text
+screenshots/assignmentXX/
+```
+
+---
+
+## Best Practices Followed
+
+* No hardcoded resource identifiers
+* Use of tags for dynamic resource selection
+* Use of environment variables where applicable
+* Logging for traceability and debugging
+* Modular and reusable Lambda functions
+
+---
+
+## Notes
+
+* Some AWS features such as disabling default encryption in S3 may not be available due to account or region-level restrictions.
+* Testing was performed in a controlled environment with appropriate permissions.
+
+---
